@@ -8,9 +8,9 @@ import warnings
 warnings.filterwarnings("ignore")
 import utils
 
-df, df_retail, df_corp, df_claims = utils.init_page("Prudential Statistical Inference & Diagnostics")
+df, df_retail, df_corp, df_claims = utils.init_page("Statistical Inference & Diagnostics | Actuarial Analytics")
 
-st.title("Prudential Statistical Inference and Diagnostics")
+st.title("Statistical Inference and Actuarial Diagnostics")
 st.markdown("---")
 
 st.markdown("""

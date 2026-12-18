@@ -2,10 +2,12 @@ import streamlit as st
 import utils
 
 # Initialize data and inject modern 3D styling
-df, df_retail, df_corp, df_claims = utils.init_page("Prudential Insurance Risk Decision Support Platform")
+df, df_retail, df_corp, df_claims = utils.init_page("Insurance Risk Decision-Support Platform")
 
-st.title("Prudential Insurance Risk Decision Support Platform")
-st.markdown("An ultra-modern decision support interface built for Prudential Insurance.")
+st.title("Insurance Risk Decision-Support Platform")
+st.markdown(
+    "An **Independent Actuarial Analytics Project** modelling a synthetic Ghanaian retail & corporate life/group insurance portfolio."
+)
 st.markdown("---")
 
 num_retail = len(df_retail)
@@ -62,7 +64,7 @@ with col1:
         </p>
         <ul style="color: #F5F5F7; margin-left: 20px;">
             <li><b>Individual Retail Portfolio:</b> {num_retail:,} unique records. Analyzes personal coverages, pricing gaps, and regional risk metrics.</li>
-            <li><b>Corporate Client Portfolio:</b> {num_corp:,} records across multiple client organizations (MTN Ghana, GCB Bank, etc.).</li>
+            <li><b>Corporate Client Portfolio:</b> {num_corp:,} synthetic employee records across illustrative Ghanaian employer groups.</li>
         </ul>
         <p style="color: #A5AAB5; margin-top: 15px;">
             Navigate to the individual pages in the left sidebar menu to inspect executive overviews, regression inferences, predictive models, claims audits, and interactive simulators.
@@ -87,7 +89,7 @@ with col2:
         <h3>Platform Sections</h3>
         <div style="font-size: 14px; color: #A5AAB5; line-height: 1.8;">
             1. <b>Executive Overview:</b> Portfolio Boxplots, Regional Revenues, Product Risks, and Answers to Key Business Questions.<br>
-            2. <b>Statistical Inference:</b> Multicollinearity checks, correlation heatmaps, OLS regression summaries.<br>
+            2. <b>Statistical Inference:</b> Multicollinearity (VIF) checks, correlation heatmaps, Poisson &amp; Gamma GLM summaries.<br>
             3. <b>Predictive Modeling:</b> XGBoost risk classification and Real-Time Underwriting Simulator.<br>
             4. <b>Fraud Audit:</b> Flagged rushed claims (approved in under 3 days) and anomalous accounts.
         </div>

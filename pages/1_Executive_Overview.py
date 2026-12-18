@@ -5,7 +5,7 @@ import plotly.express as px
 import utils
 
 # Initialize data and inject modern 3D styling
-df, df_retail, df_corp, df_claims = utils.init_page("Prudential Executive Underwriting Overview")
+df, df_retail, df_corp, df_claims = utils.init_page("Executive Underwriting Overview | Actuarial Analytics")
 
 st.markdown("---")
 segment = st.selectbox("Select Portfolio Segment", options=["Combined Portfolio", "Retail Segment", "Corporate Segment"])
@@ -338,10 +338,10 @@ with st.expander("View Actuarial Proof of Underwriting Deficits"):
 
     st.error("""
     **Executive Verdict:**
-    Prudential's underwriting losses are structurally baked into its base product pricing.
-    Premium collection optimization cannot save the company.
-    A minimum 2.94× rate increase (retail) and full renegotiation of corporate group contracts
-    are required for solvency.
+    Underwriting losses in this synthetic portfolio are structurally baked into its flat base product pricing.
+    Premium collection optimization alone cannot restore solvency.
+    A minimum 2.94× rate increase (retail) and 6.47× repricing of corporate group contracts
+    are required for technical break-even.
     """)
 
 st.markdown("<br>", unsafe_allow_html=True)
@@ -554,29 +554,29 @@ if segment == "Combined Portfolio":
         with solv_col1:
             st.metric("Total Receivable (Paid+Late)", "GHS 251.2M")
         with solv_col2:
-            st.metric("Total Expected Claims", "GHS 765.0M")
+            st.metric("Total Claims (GLM + Approved)", "GHS 765.0M")
         with solv_col3:
             st.metric("Combined Loss Ratio", "304.6%", delta="Structurally insolvent", delta_color="inverse")
         mc1, mc2, mc3 = st.columns(3)
         with mc1:
-            st.metric("Monte Carlo Expected Claims", "GHS 823.5M")
+            st.metric("Monte Carlo Expected Claims", "GHS 810.6M")
         with mc2:
-            st.metric("99% VaR (1-in-100 yr)", "GHS 834.4M")
+            st.metric("99% VaR (1-in-100 yr)", "GHS 820.4M")
         with mc3:
-            st.metric("Solvency Capital Required", "GHS 544.7M", delta="Reserve needed", delta_color="inverse")
+            st.metric("99% VaR Reserve (vs Receivable)", "GHS 569.3M", delta="Reserve needed", delta_color="inverse")
 
         st.markdown("""
         <div class="premium-card" style="border-left: 5px solid #DC143C; margin-bottom: 20px;">
-            <h4 style="color: #FFFFFF; margin-top: 0; font-weight: 700;">Solvency Waterfall (Corrected GLM — 50k Deduplicated Retail)</h4>
+            <h4 style="color: #FFFFFF; margin-top: 0; font-weight: 700;">Solvency Waterfall (Reproducible GLM — 50,000 Deduplicated Retail + 1,974 Corporate)</h4>
             <ul style="color: #A5AAB5; font-size: 14px; line-height: 1.6; margin-bottom: 0;">
                 <li><b>Retail billed premiums:</b> GHS 285.1M | Paid: GHS 162.9M | Late/Overdue: GHS 81.0M | Written-off: GHS 41.3M</li>
                 <li><b>Retail receivable (Paid+Late):</b> GHS 243.9M</li>
-                <li><b>Retail expected claims (Poisson × Gamma GLM):</b> GHS 717.8M — 2.94× receivable</li>
+                <li><b>Retail expected claims (Poisson × Gamma GLM):</b> GHS 717.8M — 2.94× receivable (294.3% loss ratio)</li>
                 <li><b>Corporate receivable (Paid+Late):</b> GHS 7.3M (from payment sheet: Paid GHS 5.6M + Late GHS 1.7M)</li>
-                <li><b>Corporate approved claims:</b> GHS 47.2M — 6.47× receivable</li>
-                <li><b>Combined receivable:</b> GHS 251.2M vs <b>combined claims GHS 765.0M → 304.6% loss ratio</b></li>
-                <li><b>Monte Carlo (1,000 trials, Poisson×Lognormal):</b> Expected claims GHS 823.5M | 99% VaR GHS 834.4M | Solvency capital required GHS 544.7M</li>
-                <li><b>Minimum rate increase needed:</b> 2.94× retail | 6.47× corporate | Investable surplus: GHS 0</li>
+                <li><b>Corporate approved claims:</b> GHS 47.2M — 6.48× receivable (647.6% loss ratio)</li>
+                <li><b>Combined receivable:</b> GHS 251.2M vs <b>combined claims GHS 765.0M → 304.6% loss ratio</b> (GHS 513.8M deterministic shortfall)</li>
+                <li><b>Monte Carlo (1,000 trials, Poisson × Mean-Preserving Lognormal, σ=0.20):</b> Expected claims GHS 810.6M (MCSE 0.017%) | 99% VaR GHS 820.4M | Expected shortfall vs Receivable GHS 559.4M | 99% VaR Reserve GHS 569.3M</li>
+                <li><b>Minimum technical rate increase:</b> 2.94× retail | 6.48× corporate | Verified via <code>python evaluate_portfolio.py</code></li>
             </ul>
         </div>
         """, unsafe_allow_html=True)
@@ -766,7 +766,7 @@ elif segment == "Corporate Segment":
         st.markdown("### Q4: Are corporate premiums sufficient?")
         st.markdown("""
         * Corporate receivable (Paid+Late): **GHS 7.3M** vs approved claims **GHS 47.2M** — **647% loss ratio**.
-        * All 3 group plans run at 600%+ loss ratio. Base premiums must increase by minimum 6.47×.
+        * All 3 group plans run at 600%+ loss ratio. Base premiums must increase by minimum 6.48×.
         """)
         df_q4_corp = pd.DataFrame([
             {"Product": "Group Life",    "Type": "Receivable", "Amount (M GHS)": 2.4},

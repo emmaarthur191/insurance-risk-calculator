@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>APEX TEAM — Prudential Risk Analytics Platform</title>
+    <title>Insurance Risk Decision-Support Platform — Independent Actuarial Analytics</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
     <!-- Chart.js for premium visualizations -->
@@ -13,8 +13,8 @@
     <!-- Navbar -->
     <header class="navbar">
         <div class="logo">
-            <img src="logo.png" alt="Prudential Logo" class="nav-logo">
-            <span>APEX<span>TEAM</span></span>
+            <img src="logo.png" alt="Actuarial Analytics Logo" class="nav-logo">
+            <span>ACTUARIAL<span>ANALYTICS</span></span>
         </div>
         <nav class="nav-links">
             <a href="#problem">Problem</a>
@@ -28,8 +28,8 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="hero-content">
-            <h1 class="hero-title">Operationalizing Actuarial Risk: <span class="gradient-text">The APEX Platform</span></h1>
-            <p class="hero-subtitle">Calibrating underwriting margins through Poisson and Gamma GLMs, hybrid anomaly audit pipelines, and 84.2% accurate XGBoost risk classification.</p>
+            <h1 class="hero-title">Operationalizing Actuarial Risk: <span class="gradient-text">Independent Analytics Platform</span></h1>
+            <p class="hero-subtitle">Calibrating underwriting margins on a synthetic 51,974-policyholder portfolio through Poisson and Gamma GLMs, Isolation Forest anomaly audits, Monte Carlo solvency modelling, and 95.8% held-out test accuracy XGBoost risk tiering.</p>
             <div class="hero-actions">
                 <a href="#insights" class="btn-primary-large">Explore Key Insights</a>
                 <a href="#models" class="btn-secondary-large">Compare Models</a>
@@ -41,20 +41,20 @@
     <section class="kpis">
         <div class="kpi-grid">
             <div class="kpi-card">
-                <div class="kpi-number">50,000</div>
-                <div class="kpi-label">Deduplicated Policies</div>
+                <div class="kpi-number">51,974</div>
+                <div class="kpi-label">Unique Synthetic Policyholders</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-number">84.2%</div>
-                <div class="kpi-label">XGBoost Classification Accuracy</div>
+                <div class="kpi-number">95.8%</div>
+                <div class="kpi-label">XGBoost Held-Out Test Accuracy</div>
             </div>
             <div class="kpi-card">
-                <div class="kpi-number">GHS 608M</div>
-                <div class="kpi-label">Pricing Underpricing Deficit</div>
+                <div class="kpi-number">GHS 513.8M</div>
+                <div class="kpi-label">Deterministic Claims Shortfall</div>
             </div>
             <div class="kpi-card">
                 <div class="kpi-number">304.6%</div>
-                <div class="kpi-label">Portfolio Loss Ratio</div>
+                <div class="kpi-label">Combined Portfolio Loss Ratio</div>
             </div>
         </div>
     </section>
@@ -65,7 +65,7 @@
         <div class="problem-grid">
             <div class="problem-card">
                 <h3>🚨 The Premium Underpricing Leak</h3>
-                <p>Prudential is facing a massive GHS 608M annualized pricing deficit across its combined portfolio, driving the combined loss ratio to an unsustainable <strong>304.6%</strong>. Historically, flat-rate pricing has meant high-risk policyholders are heavily underpriced while low-risk accounts subsidize them, creating adverse selection and margin erosion.</p>
+                <p>This synthetic retail and corporate insurance portfolio faces a <strong>GHS 513.8M</strong> deterministic annual underwriting shortfall (<strong>GHS 765.0M</strong> combined expected/approved claims vs. <strong>GHS 251.2M</strong> receivable premiums), driving a <strong>304.6%</strong> combined loss ratio (294.3% retail, 647.6% corporate). Flat-rate base pricing leaves high-risk cohorts structurally underpriced.</p>
             </div>
             <div class="problem-card">
                 <h3>🛡️ Rebalancing the Scorecard</h3>
@@ -103,12 +103,12 @@
                 <canvas id="mlComparisonChart"></canvas>
             </div>
             <div class="model-details">
-                <h3>XGBoost Adverse-Outcome Classifier</h3>
-                <p>We trained an **XGBoost classifier** (achieving 84.2% validation accuracy) to identify policyholders likely to become High or Critical risk claimants (defined as having ≥ 2 claims or a High/Critical severity claim). By excluding circular scorecard variables, the model learns genuine, un-leaked risk signals.</p>
+                <h3>4-Class XGBoost Underwriting Classifier</h3>
+                <p>Trained on 50,000 deduplicated retail records using a stratified 70/15/15 train/validation/test split with train-only SMOTE class balancing, achieving <strong>95.84% held-out test accuracy</strong> (Macro F1: <strong>95.73%</strong>, Weighted OvR ROC-AUC: <strong>0.9967</strong>) for renewing policyholders. New enrollees without claims history are scored via the calibrated demographic actuarial scorecard.</p>
                 <ul class="detail-list">
-                    <li><strong>Low/Medium Risk F1-Score:</strong> 91.0%</li>
-                    <li><strong>High/Critical Risk F1-Score:</strong> 85.0%</li>
-                    <li><strong>Stratification & SMOTE Balanced</strong></li>
+                    <li><strong>Held-Out Test Macro F1:</strong> 95.73% (N = 7,500)</li>
+                    <li><strong>Weighted OvR ROC-AUC:</strong> 0.9967</li>
+                    <li><strong>Stratified 70/15/15 Split &amp; Train-Only SMOTE</strong></li>
                 </ul>
             </div>
         </div>
@@ -146,7 +146,7 @@
             <div class="roadmap-step">
                 <div class="step-num">2</div>
                 <h4>Eliminate Pricing Deficit</h4>
-                <p>Implement risk loading surcharges matching our Monte Carlo Value-at-Risk (VaR) calculations to close the GHS 608M pricing deficit and return the loss ratio below 80%.</p>
+                <p>Implement risk-loading surcharges anchored to Monte Carlo 99% Value-at-Risk (GHS 820.4M simulated claims; GHS 569.3M 99% VaR reserve requirement vs. receivable) alongside minimum technical repricing (2.94× retail, 6.48× corporate).</p>
             </div>
             <div class="roadmap-step">
                 <div class="step-num">3</div>
@@ -158,7 +158,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-        <p>&copy; 2026 APEX TEAM — Prudential Insurance Risk Platform. Developed to senior human-engineered standards.</p>
+        <p>&copy; 2026 Insurance Risk Decision-Support Platform — Independent Actuarial Analytics Portfolio Project (Synthetic Dataset).</p>
     </footer>
 
     <!-- App JS -->

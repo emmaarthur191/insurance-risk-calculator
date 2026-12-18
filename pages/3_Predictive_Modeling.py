@@ -11,15 +11,15 @@ from xgboost import XGBClassifier
 import utils
 
 # Initialize data and inject modern 3D styling
-df, df_retail, df_corp, df_claims = utils.init_page("Prudential Machine Learning Classification")
+df, df_retail, df_corp, df_claims = utils.init_page("Predictive Modeling & Scorecard | Actuarial Analytics")
 
 # SEO Headers
 st.markdown("""
-<meta name="description" content="Prudential Life Underwriting Predictive Modeling & Scorecard Portal. Perform real-time manual risk calculation or batch score applicants using collective risk-calibrated models.">
-<title>Prudential Underwriting Predictive Modeling & Scorecard</title>
+<meta name="description" content="Insurance Risk Decision-Support Platform — Independent Actuarial Analytics Predictive Modeling & Scorecard Portal.">
+<title>Underwriting Predictive Modeling & Scorecard</title>
 """, unsafe_allow_html=True)
 
-st.title("Prudential Underwriting Predictive Modeling & Scorecard")
+st.title("Underwriting Predictive Modeling & Scorecard")
 st.markdown("---")
 
 st.markdown("""

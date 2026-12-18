@@ -7,9 +7,9 @@ from sklearn.preprocessing import StandardScaler
 import utils
 
 # Initialize data and inject modern 3D styling
-df, df_retail, df_corp, df_claims = utils.init_page("Prudential Anomaly & Fraud Risk Audit")
+df, df_retail, df_corp, df_claims = utils.init_page("Anomaly & Fraud Risk Audit | Actuarial Analytics")
 
-st.title("Prudential Anomaly and Fraud Risk Audit")
+st.title("Anomaly and Fraud Risk Audit")
 st.markdown("---")
 
 st.markdown("""

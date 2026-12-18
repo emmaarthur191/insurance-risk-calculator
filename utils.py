@@ -7,37 +7,31 @@ import statsmodels.formula.api as smf
 import warnings
 warnings.filterwarnings("ignore")
 
+BASE_DIR = Path(__file__).resolve().parent
+
+
 def _resolve_paths():
-    local_csv = Path("Insurance_cleaned.csv")
-    local_excel = Path("Copy of Companies Ins.Data.xlsx")
-    csv_path = local_csv if local_csv.exists() else Path(r"C:\Users\snype\Downloads\Insurance_cleaned.csv")
-    excel_path = local_excel if local_excel.exists() else Path(r"C:\Users\snype\Downloads\Copy of Companies Ins.Data.xlsx")
+    """Resolve dataset paths relative to the repository root (portable across OSes)."""
+    csv_path = BASE_DIR / "Insurance_cleaned.csv"
+    excel_path = BASE_DIR / "Copy of Companies Ins.Data.xlsx"
     return csv_path, excel_path
+
 
 # Setup data loading (cached)
 @st.cache_data
 def load_raw_data():
-    # Automatically copy files from Downloads to root if they exist there but not locally
-    try:
-        downloads_csv = Path(r"C:\Users\snype\Downloads\Insurance_cleaned.csv")
-        downloads_excel = Path(r"C:\Users\snype\Downloads\Copy of Companies Ins.Data.xlsx")
-        
-        if downloads_csv.exists() and not Path("Insurance_cleaned.csv").exists():
-            import shutil
-            shutil.copy2(downloads_csv, Path("Insurance_cleaned.csv"))
-            
-        if downloads_excel.exists() and not Path("Copy of Companies Ins.Data.xlsx").exists():
-            import shutil
-            shutil.copy2(downloads_excel, Path("Copy of Companies Ins.Data.xlsx"))
-    except Exception:
-        pass
-
     csv_path, excel_path = _resolve_paths()
-    
+
     if not csv_path.exists():
-        raise FileNotFoundError(f"Could not find Insurance_cleaned.csv locally or at {csv_path}. Please place it in the project root.")
+        raise FileNotFoundError(
+            f"Could not find {csv_path.name} in {BASE_DIR}. "
+            "Ensure the synthetic dataset file is present in the project root."
+        )
     if not excel_path.exists():
-        raise FileNotFoundError(f"Could not find Copy of Companies Ins.Data.xlsx locally or at {excel_path}. Please place it in the project root.")
+        raise FileNotFoundError(
+            f"Could not find {excel_path.name} in {BASE_DIR}. "
+            "Ensure the synthetic corporate workbook is present in the project root."
+        )
         
     # 1. Retail
     df_retail = pd.read_csv(csv_path)
@@ -342,16 +336,6 @@ def load_raw_data():
 
 # Inits the shared session state and styles the page dynamically
 def init_page(title):
-    # Copy new logo to landing folder if found in temp directory
-    try:
-        source_logo = Path(r"C:\Users\snype\.gemini\antigravity-ide\brain\8bb506a0-6824-436d-87c4-355a6c8da02b\media__1784371172821.png")
-        target_logo = Path("landing/logo.png")
-        if source_logo.exists():
-            import shutil
-            shutil.copy2(source_logo, target_logo)
-    except Exception:
-        pass
-
     # Ensure page config is called first
     try:
         st.set_page_config(page_title=title, layout="wide")
